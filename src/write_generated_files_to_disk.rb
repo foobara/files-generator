@@ -47,7 +47,7 @@ module Foobara
           files << file_info
         end
 
-        content = JSON.generate(generated_files_hash)
+        content = JSON.pretty_generate(generated_files_hash)
 
         paths_to_source_code[generated_files_json_filename] = FilesGenerator::Types::GeneratedFile.new(content:)
       end
