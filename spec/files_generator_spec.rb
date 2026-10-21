@@ -306,7 +306,7 @@ RSpec.describe Foobara::FilesGenerator do
 
     generated_files_json = File.read(File.join(output_directory, "write-whatever-generator.json"))
     generated_files_data = JSON.parse(generated_files_json)
-    files = generated_files_data["files"].map { it["file_path"] }
+    files = generated_files_data["files"].map { it.is_a?(String) ? it : it["file_path"] }
 
     expect(files).to contain_exactly(
       "README.md",

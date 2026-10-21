@@ -8,6 +8,17 @@ RSpec.describe Foobara::FilesGenerator do
   let(:whatever) { whatever_class.new }
   let(:output_directory) { "#{Dir.pwd}/tmp/whatever/" }
 
+  let(:foo_class) do
+    stub_class "Foo" do
+      attr_accessor :foo
+
+      def initialize(foo) = self.foo = foo
+      def ==(other) = other.is_a?(Foo) && foo == other.foo
+      def eql?(other) = self == other
+      def hash = foo.hash
+    end
+  end
+
   let(:base_generator_class) do
     stub_class "BaseGenerator", described_class do
       class << self
@@ -19,6 +30,8 @@ RSpec.describe Foobara::FilesGenerator do
               InterpolatingGenerator2,
               InterpolatingGenerator3,
             ]
+          when Foo
+            FooGenerator
           else
             raise "wtf"
           end
@@ -75,6 +88,20 @@ RSpec.describe Foobara::FilesGenerator do
     end
   end
 
+  let(:non_interpolating_generator) do
+    stub_class "FooGenerator", base_generator_class do
+      alias_method :foo, :relevant_manifest
+
+      def target_path
+        ["foos", "#{foo.foo}.txt"]
+      end
+
+      def template_path
+        "foo.txt.erb"
+      end
+    end
+  end
+
   let(:generate_whatever) do
     stub_class "GenerateWhatever", Foobara::Generators::Generate do
       inputs whatever: :duck
@@ -128,9 +155,11 @@ RSpec.describe Foobara::FilesGenerator do
     FileUtils.rm_rf(output_directory)
     FileUtils.cp_r("#{__dir__}/fixtures/existing-project", output_directory)
 
+    foo_class
     whatever_class
     base_generator_class
     interpolating_generator3
+    non_interpolating_generator
     generate_whatever
     write_whatever_to_disk
   end

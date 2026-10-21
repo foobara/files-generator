@@ -44,6 +44,10 @@ module Foobara
           end_marker = generated_file.end_marker
           file_info[:end_marker] = end_marker if end_marker
 
+          if file_info.keys.size == 1
+            file_info = file_path
+          end
+
           files << file_info
         end
 
@@ -72,6 +76,10 @@ module Foobara
           contents = Util.deep_symbolize_keys(contents)
 
           contents[:files].map! do |generated_file_data|
+            if generated_file_data.is_a?(::String)
+              generated_file_data = { file_path: generated_file_data }
+            end
+
             FilesGenerator::Types::GeneratedFileRecord.new(**generated_file_data)
           end
         end

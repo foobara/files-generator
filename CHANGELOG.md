@@ -1,3 +1,8 @@
+## [0.2.5] - 2026-10-21
+
+- Come up with a tighter generated json files format
+- Pretty generate the generated files json so that it isn't one long line
+
 ## [0.2.4] - 2026-10-06
 
 - Rotate generated files json with a deprecated name
