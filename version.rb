@@ -1,6 +1,6 @@
 module Foobara
   class FilesGenerator
-    VERSION = "0.2.5".freeze
+    VERSION = "0.2.6".freeze
     MINIMUM_RUBY_VERSION = ">= 3.4.0".freeze
   end
 end

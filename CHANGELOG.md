@@ -1,3 +1,7 @@
+## [0.2.6] - 2026-12-24
+
+- Remove Ruby 4.1 upper-bound
+
 ## [0.2.5] - 2026-10-21
 
 - Come up with a tighter generated json files format
